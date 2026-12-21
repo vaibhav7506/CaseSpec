@@ -1,0 +1,61 @@
+// CaseSpec SCSS Mixins
+
+@use 'sass:map';
+
+$breakpoints: (
+  'sm': 600px,
+  'md': 900px,
+  'lg': 1200px,
+  'xl': 1536px,
+);
+
+@mixin up($name) {
+  $width: map.get($breakpoints, $name);
+
+  @if $width == null {
+    @error "Unknown breakpoint `#{$name}`.";
+  }
+
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin down($name) {
+  $width: map.get($breakpoints, $name);
+
+  @if $width == null {
+    @error "Unknown breakpoint `#{$name}`.";
+  }
+
+  @media (max-width: ($width - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--cs-focus-ring);
+  outline-offset: var(--cs-focus-ring-offset);
+}
+
+@mixin tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

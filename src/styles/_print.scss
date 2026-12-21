@@ -1,0 +1,26 @@
+// Base global print rules (expanded for dossier in Phase 7)
+
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .cs-no-print,
+  .cs-skip-link,
+  header[data-shell-header='true'],
+  nav[data-shell-nav='true'] {
+    display: none !important;
+  }
+
+  main#main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}

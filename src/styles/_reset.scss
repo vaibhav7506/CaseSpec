@@ -1,0 +1,83 @@
+// Minimal modern reset for CaseSpec
+
+@use './mixins' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  font-family: var(--cs-font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cs-text-primary);
+  background-color: var(--cs-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-size: var(--cs-text-base);
+  color: var(--cs-text-primary);
+  background-color: var(--cs-canvas);
+}
+
+code,
+pre,
+kbd,
+.cs-mono {
+  font-family: var(--cs-font-mono);
+}
+
+.cs-tabular {
+  @include tabular-nums;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+.cs-skip-link {
+  @include visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: var(--cs-space-2);
+    left: var(--cs-space-2);
+    z-index: 1600;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: var(--cs-space-2) var(--cs-space-4);
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    background-color: var(--cs-surface);
+    color: var(--cs-text-primary);
+    border: 2px solid var(--cs-accent);
+    border-radius: var(--cs-radius-md);
+    font-size: var(--cs-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

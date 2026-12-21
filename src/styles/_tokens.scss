@@ -1,0 +1,227 @@
+// CaseSpec Design Tokens
+// Neutral greys, ONE accent (slate-teal), semantic statuses, density, and high-contrast overrides.
+
+:root {
+  // Typography
+  --cs-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cs-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  // Type scale (tool-appropriate compact hierarchy)
+  --cs-text-xs: 0.75rem; // 12px
+  --cs-text-sm: 0.8125rem; // 13px
+  --cs-text-base: 0.875rem; // 14px
+  --cs-text-md: 0.9375rem; // 15px
+  --cs-text-lg: 1.125rem; // 18px
+  --cs-text-xl: 1.375rem; // 22px
+
+  // Spacing (4px base grid)
+  --cs-space-1: 4px;
+  --cs-space-2: 8px;
+  --cs-space-3: 12px;
+  --cs-space-4: 16px;
+  --cs-space-5: 20px;
+  --cs-space-6: 24px;
+  --cs-space-8: 32px;
+
+  // Border radius (4px maximum)
+  --cs-radius-none: 0px;
+  --cs-radius-sm: 2px;
+  --cs-radius-md: 4px;
+
+  // Layout
+  --cs-appbar-height: 48px;
+  --cs-drawer-width: 224px;
+  --cs-drawer-collapsed-width: 56px;
+
+  // Density (default: compact)
+  --cs-density-row-height: 36px;
+  --cs-density-cell-y: 6px;
+  --cs-density-cell-x: 12px;
+  --cs-density-control-height: 32px;
+
+  // Neutral surface & ink palette (light)
+  --cs-canvas: #f4f5f6;
+  --cs-surface: #ffffff;
+  --cs-surface-subtle: #f8f9fa;
+  --cs-surface-hover: #eff2f4;
+  --cs-border: #d8dde2;
+  --cs-border-strong: #b7c0c9;
+  --cs-text-primary: #172026;
+  --cs-text-secondary: #4b5763;
+  --cs-text-muted: #5f6b77;
+
+  // Single accent color (slate-teal)
+  --cs-accent: #0f5c6e;
+  --cs-accent-hover: #0b4756;
+  --cs-accent-contrast: #ffffff;
+  --cs-accent-subtle: #e8f1f3;
+  --cs-accent-border: #b2cfd5;
+
+  // Focus ring
+  --cs-focus-ring: #0f5c6e;
+  --cs-focus-ring-offset: 2px;
+
+  // Semantic statuses (light — AA contrast)
+  --cs-status-healthy-fg: #1a5d3a;
+  --cs-status-healthy-bg: #eaf4ee;
+  --cs-status-healthy-border: #b4d9c3;
+
+  --cs-status-at-risk-fg: #7d5200;
+  --cs-status-at-risk-bg: #fdf4e3;
+  --cs-status-at-risk-border: #ebd094;
+
+  --cs-status-breached-fg: #912018;
+  --cs-status-breached-bg: #fdecea;
+  --cs-status-breached-border: #eabcb7;
+
+  --cs-status-approved-fg: #1a5d3a;
+  --cs-status-approved-bg: #eaf4ee;
+  --cs-status-approved-border: #b4d9c3;
+
+  --cs-status-rejected-fg: #912018;
+  --cs-status-rejected-bg: #fdecea;
+  --cs-status-rejected-border: #eabcb7;
+
+  --cs-status-info-requested-fg: #0f5c6e;
+  --cs-status-info-requested-bg: #e8f1f3;
+  --cs-status-info-requested-border: #b2cfd5;
+
+  // Motion
+  --cs-duration-fast: 120ms;
+  --cs-duration-base: 180ms;
+}
+
+[data-density='comfortable'] {
+  --cs-density-row-height: 44px;
+  --cs-density-cell-y: 10px;
+  --cs-density-cell-x: 16px;
+  --cs-density-control-height: 36px;
+}
+
+[data-theme='dark'] {
+  --cs-canvas: #101418;
+  --cs-surface: #161b21;
+  --cs-surface-subtle: #1c222a;
+  --cs-surface-hover: #232a33;
+  --cs-border: #2d3640;
+  --cs-border-strong: #424e5b;
+  --cs-text-primary: #e6ebef;
+  --cs-text-secondary: #b0bcc7;
+  --cs-text-muted: #8b97a3;
+
+  --cs-accent: #58b0c2;
+  --cs-accent-hover: #74c1d1;
+  --cs-accent-contrast: #0b191d;
+  --cs-accent-subtle: #162c32;
+  --cs-accent-border: #2d5c66;
+
+  --cs-focus-ring: #74c1d1;
+
+  --cs-status-healthy-fg: #69c591;
+  --cs-status-healthy-bg: #13261c;
+  --cs-status-healthy-border: #28543c;
+
+  --cs-status-at-risk-fg: #e3b354;
+  --cs-status-at-risk-bg: #292112;
+  --cs-status-at-risk-border: #5e471a;
+
+  --cs-status-breached-fg: #f07e76;
+  --cs-status-breached-bg: #2b1715;
+  --cs-status-breached-border: #662c27;
+
+  --cs-status-approved-fg: #69c591;
+  --cs-status-approved-bg: #13261c;
+  --cs-status-approved-border: #28543c;
+
+  --cs-status-rejected-fg: #f07e76;
+  --cs-status-rejected-bg: #2b1715;
+  --cs-status-rejected-border: #662c27;
+
+  --cs-status-info-requested-fg: #74c1d1;
+  --cs-status-info-requested-bg: #162c32;
+  --cs-status-info-requested-border: #2d5c66;
+}
+
+[data-high-contrast='true'] {
+  --cs-canvas: #ffffff;
+  --cs-surface: #ffffff;
+  --cs-surface-subtle: #f2f2f2;
+  --cs-surface-hover: #e6e6e6;
+  --cs-border: #000000;
+  --cs-border-strong: #000000;
+  --cs-text-primary: #000000;
+  --cs-text-secondary: #111111;
+  --cs-text-muted: #222222;
+  --cs-accent: #004352;
+  --cs-accent-hover: #002b36;
+  --cs-accent-contrast: #ffffff;
+  --cs-accent-subtle: #e0f0f4;
+  --cs-accent-border: #004352;
+  --cs-focus-ring: #000000;
+
+  --cs-status-healthy-fg: #0b4626;
+  --cs-status-healthy-bg: #e3f5eb;
+  --cs-status-healthy-border: #0b4626;
+
+  --cs-status-at-risk-fg: #5c3a00;
+  --cs-status-at-risk-bg: #fff2d6;
+  --cs-status-at-risk-border: #5c3a00;
+
+  --cs-status-breached-fg: #73120b;
+  --cs-status-breached-bg: #ffe4e1;
+  --cs-status-breached-border: #73120b;
+
+  --cs-status-approved-fg: #0b4626;
+  --cs-status-approved-bg: #e3f5eb;
+  --cs-status-approved-border: #0b4626;
+
+  --cs-status-rejected-fg: #73120b;
+  --cs-status-rejected-bg: #ffe4e1;
+  --cs-status-rejected-border: #73120b;
+
+  --cs-status-info-requested-fg: #004352;
+  --cs-status-info-requested-bg: #e0f0f4;
+  --cs-status-info-requested-border: #004352;
+}
+
+[data-theme='dark'][data-high-contrast='true'] {
+  --cs-canvas: #000000;
+  --cs-surface: #000000;
+  --cs-surface-subtle: #111111;
+  --cs-surface-hover: #222222;
+  --cs-border: #ffffff;
+  --cs-border-strong: #ffffff;
+  --cs-text-primary: #ffffff;
+  --cs-text-secondary: #f0f0f0;
+  --cs-text-muted: #dddddd;
+  --cs-accent: #7ce0f5;
+  --cs-accent-hover: #a6ecfa;
+  --cs-accent-contrast: #000000;
+  --cs-accent-subtle: #002b36;
+  --cs-accent-border: #7ce0f5;
+  --cs-focus-ring: #ffff00;
+
+  --cs-status-healthy-fg: #8ceba8;
+  --cs-status-healthy-bg: #052611;
+  --cs-status-healthy-border: #8ceba8;
+
+  --cs-status-at-risk-fg: #ffd470;
+  --cs-status-at-risk-bg: #291c00;
+  --cs-status-at-risk-border: #ffd470;
+
+  --cs-status-breached-fg: #ff9c94;
+  --cs-status-breached-bg: #330603;
+  --cs-status-breached-border: #ff9c94;
+
+  --cs-status-approved-fg: #8ceba8;
+  --cs-status-approved-bg: #052611;
+  --cs-status-approved-border: #8ceba8;
+
+  --cs-status-rejected-fg: #ff9c94;
+  --cs-status-rejected-bg: #330603;
+  --cs-status-rejected-border: #ff9c94;
+
+  --cs-status-info-requested-fg: #7ce0f5;
+  --cs-status-info-requested-bg: #002b36;
+  --cs-status-info-requested-border: #7ce0f5;
+}
