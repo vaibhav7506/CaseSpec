@@ -1,0 +1,176 @@
+// Print-specific dossier rules (@use / @forward only, greyscale-safe).
+@use '../../../styles/mixins' as *;
+
+.cs-print-only {
+  display: none;
+}
+
+@media print {
+  :root,
+  [data-theme='dark'],
+  [data-high-contrast='true'] {
+    --cs-print-ink: #000000;
+    --cs-print-muted: #333333;
+    --cs-print-border: #444444;
+    --cs-print-border-light: #999999;
+    --cs-print-surface: #ffffff;
+    --cs-print-surface-alt: #f2f2f2;
+  }
+
+  .cs-print-only {
+    display: block !important;
+  }
+
+  .cs-dossier-root {
+    color: var(--cs-print-ink) !important;
+    background: var(--cs-print-surface) !important;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .cs-dossier-header-screen {
+    display: none !important;
+  }
+
+  .cs-dossier-grid {
+    display: block !important;
+  }
+
+  .cs-dossier-grid > * + * {
+    margin-top: 16pt;
+  }
+
+  .cs-print-header {
+    border-bottom: 1.5pt solid var(--cs-print-ink);
+    padding-bottom: 10pt;
+    margin-bottom: 14pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cs-print-header__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12pt;
+    margin-bottom: 6pt;
+  }
+
+  .cs-print-header__brand {
+    font-family: var(--cs-font-mono);
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cs-print-muted);
+  }
+
+  .cs-print-header__stamp {
+    font-family: var(--cs-font-mono);
+    font-size: 8pt;
+    color: var(--cs-print-muted);
+    @include tabular-nums;
+  }
+
+  .cs-print-header__title {
+    margin: 2pt 0 8pt;
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--cs-print-ink);
+  }
+
+  .cs-print-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8pt;
+    padding: 8pt;
+    border: 0.75pt solid var(--cs-print-border);
+    background: var(--cs-print-surface-alt) !important;
+  }
+
+  .cs-print-meta-item dt {
+    font-size: 7.5pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cs-print-muted);
+    margin: 0 0 2pt;
+  }
+
+  .cs-print-meta-item dd {
+    margin: 0;
+    font-size: 9pt;
+    font-weight: 600;
+    color: var(--cs-print-ink);
+    @include tabular-nums;
+  }
+
+  .cs-print-section {
+    border: 0.75pt solid var(--cs-print-border) !important;
+    background: var(--cs-print-surface) !important;
+    color: var(--cs-print-ink) !important;
+    box-shadow: none !important;
+    padding: 12pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cs-print-section h2,
+  .cs-print-section h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: var(--cs-print-ink) !important;
+  }
+
+  .cs-print-section dt {
+    color: var(--cs-print-muted) !important;
+    border-color: var(--cs-print-border-light) !important;
+    font-size: 8.5pt !important;
+  }
+
+  .cs-print-section dd {
+    color: var(--cs-print-ink) !important;
+    border-color: var(--cs-print-border-light) !important;
+    font-size: 9.5pt !important;
+  }
+
+  .cs-print-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-left: 1.5pt solid var(--cs-print-ink) !important;
+    padding-left: 8pt !important;
+  }
+
+  .cs-print-entry time {
+    color: var(--cs-print-muted) !important;
+    font-size: 8pt !important;
+  }
+
+  .cs-print-decision-note {
+    margin-top: 8pt;
+    padding: 6pt 8pt;
+    border: 0.75pt solid var(--cs-print-border-light);
+    background: var(--cs-print-surface) !important;
+    font-size: 9pt;
+  }
+
+  .MuiChip-root {
+    border: 0.75pt solid var(--cs-print-ink) !important;
+    color: var(--cs-print-ink) !important;
+    background: var(--cs-print-surface) !important;
+  }
+
+  [role='progressbar'] {
+    border: 0.75pt solid var(--cs-print-ink) !important;
+    background: var(--cs-print-surface) !important;
+  }
+
+  [role='progressbar'] > div {
+    background: var(--cs-print-ink) !important;
+  }
+
+  a {
+    color: var(--cs-print-ink) !important;
+    text-decoration: none !important;
+  }
+}
