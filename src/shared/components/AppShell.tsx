@@ -231,7 +231,7 @@ export function AppShell() {
               lineHeight: 1.4,
             }}
           >
-            CaseSpec v0.1.0
+            CaseSpec v1.0.0
           </Typography>
           <Typography
             component="p"
@@ -242,7 +242,7 @@ export function AppShell() {
               lineHeight: 1.4,
             }}
           >
-            Phase 1 foundation
+            Intake &amp; Triage Portal
           </Typography>
         </Box>
       )}
